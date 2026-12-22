@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownRight, ArrowUpRight, Check, ChevronDown, CircleCheck, Database, Globe2, Mail, Menu, Send, ShieldCheck, Sparkles, X, Zap } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Check, ChevronDown, CircleCheck, Database, Globe2, Mail, Menu, Moon, Send, ShieldCheck, Sparkles, Sun, X, Zap } from 'lucide-react'
 import './App.css'
 
 const gmailComposeUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=nishi129530@gmail.com&su=Portfolio%20inquiry'
@@ -30,6 +30,7 @@ const experience = [
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [filter, setFilter] = useState('all')
+  const [lightTheme, setLightTheme] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
 
   useEffect(() => {
@@ -45,7 +46,7 @@ function App() {
   const closeMenu = () => setMenuOpen(false)
 
   return (
-    <div className="site-shell">
+    <div className={`site-shell ${lightTheme ? 'light-theme' : ''}`}>
       <div className="ambient ambient-one" /><div className="ambient ambient-two" />
       <header className="topbar">
         <a className="brand" href="#home" onClick={closeMenu} aria-label="Nishi Kumari home"><span className="brand-mark">NK</span><span>Nishi Kumari<span className="brand-dot">.</span></span></a>
@@ -53,6 +54,7 @@ function App() {
           {['home', 'approach', 'work', 'experience', 'contact'].map((item) => <a key={item} href={`#${item}`} className={activeSection === item ? 'active' : ''} onClick={closeMenu}>{item === 'home' ? 'Home' : item === 'approach' ? 'How I test' : item[0].toUpperCase() + item.slice(1)}</a>)}
         </nav>
         <a className="topbar-cta" href={gmailComposeUrl} target="_blank" rel="noreferrer">Let&apos;s connect <ArrowUpRight size={15} /></a>
+        <button className="theme-toggle" type="button" onClick={() => setLightTheme((theme) => !theme)} aria-pressed={lightTheme} aria-label={lightTheme ? 'Switch to dark theme' : 'Switch to light theme'}>{lightTheme ? <Moon size={16} /> : <Sun size={16} />}<span>{lightTheme ? 'Dark' : 'Light'}</span></button>
         <button className="menu-button" type="button" onClick={() => setMenuOpen((open) => !open)} aria-label="Toggle navigation">{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
       </header>
 
