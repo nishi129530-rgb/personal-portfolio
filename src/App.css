@@ -3,7 +3,7 @@
 .ambient { position: absolute; pointer-events: none; filter: blur(80px); opacity: .13; border-radius: 50%; }
 .ambient-one { width: 420px; height: 420px; background: var(--mint); top: 180px; right: -180px; }
 .ambient-two { width: 360px; height: 360px; background: var(--coral); top: 1050px; left: -220px; }
-.topbar { height: 78px; padding: 0 5.5vw; display: flex; align-items: center; gap: 42px; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; background: rgba(16, 22, 25, .84); backdrop-filter: blur(18px); }
+.topbar { height: 78px; padding: 0 5.5vw; display: flex; align-items: center; gap: 42px; border-bottom: 1px solid var(--line); position: fixed; inset: 0 0 auto; z-index: 10; background: rgba(16, 22, 25, .84); backdrop-filter: blur(18px); }
 .brand { display: flex; gap: 10px; align-items: center; font-family: Syne, sans-serif; font-weight: 700; text-decoration: none; font-size: 18px; letter-spacing: -.02em; white-space: nowrap; }
 .brand-mark { width: 30px; height: 30px; border: 1px solid var(--mint); color: var(--mint); border-radius: 50%; display: grid; place-items: center; font-family: 'DM Mono'; font-size: 10px; }
 .brand-dot { color: var(--coral); }
