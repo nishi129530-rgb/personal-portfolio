@@ -143,3 +143,17 @@ body { font-size: 16px; }
   .timeline-card h4 { font-size: 14px; }
   .education-card { align-items: flex-start; }
 }
+
+/* Reduce the handoff space between the career panel and contact card */
+.experience-section { padding-bottom: 64px; }
+.contact-section { padding-top: 64px; }
+
+@media (max-width: 900px) {
+  .experience-section { padding-bottom: 48px; }
+  .contact-section { padding-top: 48px; }
+}
+
+@media (max-width: 540px) {
+  .experience-section { padding-bottom: 38px; }
+  .contact-section { padding-top: 38px; }
+}
